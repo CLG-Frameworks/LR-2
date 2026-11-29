@@ -1,3 +1,4 @@
+import Tour from "./Tour.jsx";
 
 
 const Tours = ({tours, removeTour}) => {
@@ -6,6 +7,11 @@ const Tours = ({tours, removeTour}) => {
             <div className="title">
                 <h2>Our tours</h2>
                 <div className="underline"></div>
+            </div>
+            <div>
+                {tours.map((tour) => (
+                    <Tour key={tour.id} {...tour} removeTour={removeTour} />
+                ))}
             </div>
         </section>
     )
